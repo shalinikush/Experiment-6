@@ -1,0 +1,29 @@
+Problem:
+We had to create a web-based drawing tool where the user can draw interactively with the mouse.
+The drawing area should allow users to draw lines or shapes by clicking and dragging, just like a small paint tool.
+
+
+What we did:
+Created a web page with a <canvas> element that works as the drawing board.
+Used JavaScript event listeners (mousedown, mousemove, and mouseup) to track the mouse movements.
+mousedown → start drawing
+mousemove → draw while moving the mouse
+mouseup → stop drawing
+Applied CSS to style the canvas and give it a border so the drawing area is clear.
+Implemented logic so that the user can continuously draw multiple shapes/lines without refreshing the page.
+
+
+How we did it:
+In HTML, we added a <canvas> tag where all drawing happens.
+In CSS, we styled the canvas to look like a drawing tool area.
+In JavaScript, we wrote the drawing functionality:
+When the mouse is pressed down, drawing starts.
+As the mouse moves, a line is drawn continuously on the canvas.
+When the mouse button is released, drawing stops.
+
+Learning Outcomes:
+How to use the HTML <canvas> element as a drawing board.
+The concept of mouse events (mousedown, mousemove, mouseup) in JavaScript.
+How to track mouse positions and use them for real-time drawing.
+How to connect JavaScript with HTML to make a webpage interactive.
+Practical use of event-driven programming.

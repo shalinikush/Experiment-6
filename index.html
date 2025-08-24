@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SVG Drawing Tool (Canvas)</title>
+  <style>
+    body{margin:0;font-family:system-ui,Arial;background:#f6f7f9;display:flex;justify-content:center;padding:24px}
+    .wrap{width:900px}
+    h2{margin:0 0 12px}
+    .board{border:3px solid #333;padding:18px;background:#fff}
+    #drawingBox{display:block;background:#f7f7f7;border:2px solid #666}
+    .toolbar{margin:10px 0 14px;display:flex;gap:12px;align-items:center}
+    .toolbar label{font-weight:600;color:#444}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="board">
+      <h2>SVG Drawing Tool</h2>
+
+      <div class="toolbar">
+        <label>Color:</label>
+        <input type="color" id="color" value="#1e90ff">
+        <label>Size:</label>
+        <input type="range" id="size" min="1" max="20" value="3">
+        <button id="clearBtn">Clear</button>
+      </div>
+
+      <!-- Drawing area -->
+      <canvas id="drawingBox" width="820" height="470" aria-label="drawing area"></canvas>
+    </div>
+  </div>
+
+  <script>
+    // 1) Grab canvas and context
+    const canvas = document.getElementById('drawingBox');
+    const ctx = canvas.getContext('2d');
+
+    // 2) Controls
+    const colorInput = document.getElementById('color');
+    const sizeInput  = document.getElementById('size');
+    const clearBtn   = document.getElementById('clearBtn');
+
+    // 3) State
+    let isDrawing = false;
+    let lastX = 0, lastY = 0;
+
+    // 4) Helper: start a stroke
+    function startDrawing(e){
+      isDrawing = true;
+      [lastX, lastY] = [e.offsetX, e.offsetY];
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+    }
+
+    // 5) Helper: draw while moving
+    function draw(e){
+      if(!isDrawing) return;
+      ctx.lineWidth = Number(sizeInput.value);
+      ctx.strokeStyle = colorInput.value;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+
+      [lastX, lastY] = [e.offsetX, e.offsetY];
+    }
+
+    // 6) Stop drawing
+    function stopDrawing(){
+      isDrawing = false;
+      ctx.closePath();
+    }
+
+    // 7) Clear canvas
+    function clearCanvas(){
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    // 8) Mouse event listeners on the canvas
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDrawing);
+    canvas.addEventListener('mouseleave', stopDrawing);
+
+    // 9) Button
+    clearBtn.addEventListener('click', clearCanvas);
+  </script>
+</body>
+</html>
